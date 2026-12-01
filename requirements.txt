@@ -1,0 +1,13 @@
+pdfplumber==0.11.4
+pytesseract
+Pillow<13
+pdf2image
+pandas
+langchain
+langchain-groq
+pydantic
+python-dotenv
+openpyxl
+
+watchdog
+streamlit

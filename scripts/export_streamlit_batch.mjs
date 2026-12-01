@@ -1,0 +1,15 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { Workbook, SpreadsheetFile } from '@oai/artifact-tool';
+const [jsonPath, outputPath] = process.argv.slice(2);
+if (!jsonPath || !outputPath) throw new Error('Usage: node export_streamlit_batch.mjs input.json output.xlsx');
+const rows = JSON.parse(await fs.readFile(jsonPath, 'utf8'));
+const columns=['filename','invoice_number','invoice_date','vendor_name','customer_name','subtotal','gst','total_amount','currency','extraction_method','validation_status','date_check','math_check','missing_fields','review_reason'];
+const headers=['Source file','Invoice number','Invoice date','Vendor','Customer','Subtotal','GST','Total amount','Currency','Text method','Validation status','Date check','Math check','Missing fields','Review reason'];
+const wb=Workbook.create(); const summary=wb.worksheets.add('Summary'); const detail=wb.worksheets.add('Invoice Results');
+for(const sheet of [summary,detail]){sheet.showGridLines=false;sheet.getRange('A1:Z200').format.font={name:'Arial',size:10,color:'#1F2937'};}
+const ok=rows.filter(r=>r.validation_status==='OK').length;
+summary.getRange('A2:D2').merge();summary.getRange('A2').values=[['Uploaded Invoice Batch']];summary.getRange('A2').format={font:{name:'Arial',size:16,bold:true,color:'#111827'}};
+summary.getRange('A4:B7').values=[['Measure','Value'],['Invoices processed',rows.length],['OK',ok],['Needs Review',rows.length-ok]];summary.getRange('A4:B4').format={fill:'#1F4E78',font:{name:'Arial',bold:true,color:'#FFFFFF'},horizontalAlignment:'center'};summary.getRange('A4:B7').format.borders={preset:'all',style:'thin',color:'#D9D9D9'};summary.getRange('A:B').format.autofitColumns();
+const last=rows.length+1; detail.getRange('A1:O1').values=[headers];detail.getRange('A2:O'+last).values=rows.map(r=>columns.map(c=>['subtotal','gst','total_amount'].includes(c)&&r[c]!==''&&r[c]!=null?Number(r[c]):(r[c]??'')));detail.getRange('A1:O'+last).format.borders={preset:'all',style:'thin',color:'#D9D9D9'};detail.getRange('A1:O1').format={fill:'#1F4E78',font:{name:'Arial',bold:true,color:'#FFFFFF'},horizontalAlignment:'center',verticalAlignment:'center',wrapText:true};detail.getRange('C2:C'+last).format.numberFormat='yyyy-mm-dd';detail.getRange('F2:H'+last).format.numberFormat='#,##0.00';detail.getRange('A:O').format.autofitColumns();detail.getRange('A:A').format.columnWidth=34;detail.getRange('D:E').format.columnWidth=30;detail.getRange('N:O').format.columnWidth=28;detail.getRange('A1:O'+last).format.wrapText=true;detail.getRange('K2:K'+last).conditionalFormats.add('containsText',{text:'Needs Review',format:{fill:'#FDE2E2',font:{bold:true,color:'#B91C1C'}}});detail.getRange('K2:K'+last).conditionalFormats.add('containsText',{text:'OK',format:{fill:'#E7F4E4',font:{bold:true,color:'#166534'}}});detail.freezePanes.freezeRows(1);detail.tables.add('A1:O'+last,true,'UploadedInvoiceResults');
+wb.recalculate();await fs.mkdir(path.dirname(outputPath),{recursive:true});const exported=await SpreadsheetFile.exportXlsx(wb);await exported.save(outputPath);console.log(outputPath);

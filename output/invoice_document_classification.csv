@@ -1,0 +1,20 @@
+﻿filename,document_type,quality_group
+01_digital_01_FIC-2026-1001.txt,digital_pdf ,normal
+01_digital_02_FIC-2026-1002.txt,digital_pdf ,normal
+01_digital_03_FIC-2026-1003.txt,digital_pdf ,normal
+01_digital_04_FIC-2026-1004.txt,digital_pdf ,normal
+01_digital_05_FIC-2026-1005.txt,digital_pdf ,normal
+01_digital_06_FIC-2026-1006.txt,digital_pdf ,normal
+02_scanned_01_FIC-2026-1007.txt,scanned_pdf ,normal
+02_scanned_02_FIC-2026-1008.txt,scanned_pdf ,normal
+02_scanned_03_FIC-2026-1009.txt,scanned_pdf ,normal
+02_scanned_04_FIC-2026-1010.txt,scanned_pdf ,normal
+02_scanned_05_FIC-2026-1011.txt,scanned_pdf ,normal
+03_image_01_FIC-2026-1012.txt,image ,normal
+03_image_02_FIC-2026-1013.txt,image ,normal
+03_image_03_FIC-2026-1014.txt,image ,normal
+03_image_04_FIC-2026-1015.txt,image ,normal
+04_messy_01_FIC-2026-1016.txt,image ,messy
+04_messy_02_FIC-2026-1017.txt,scanned_pdf ,messy
+04_messy_03_FIC-2026-1018.txt,digital_pdf ,messy
+bonus_watcher_test_invoice.jpg,image,normal
