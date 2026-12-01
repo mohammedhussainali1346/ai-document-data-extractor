@@ -11,5 +11,6 @@ node_modules/
 # Temporary generated files (the final Excel report and CSV reports stay included)
 output/extracted_text/
 output/streamlit_uploads/
+output/streamlit_latest_results.csv
 output/Invoice_Extraction_Output_preview.png
 output/*.inspect.ndjson
