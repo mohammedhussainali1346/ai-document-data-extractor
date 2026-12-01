@@ -232,5 +232,18 @@
         "currency": "INR",
         "status": "success",
         "error": null
+    },
+    {
+        "filename": "bonus_watcher_test_invoice.txt",
+        "invoice_number": "WATCH-TEST-2026-001",
+        "invoice_date": "2026-12-01",
+        "vendor_name": "Skyforge Stationery Pvt. Ltd.",
+        "customer_name": "Orchid Bay Consulting",
+        "subtotal": 1450.0,
+        "gst": 261.0,
+        "total_amount": 1711.0,
+        "currency": "INR",
+        "status": "success",
+        "error": null
     }
 ]

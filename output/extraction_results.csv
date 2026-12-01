@@ -17,3 +17,4 @@ source_file,file_type,extraction_method,page_methods,status,character_count,outp
 04_messy_01_FIC-2026-1016.jpg,jpg,tesseract_ocr,tesseract_ocr,OK,455,04_messy_01_FIC-2026-1016.txt,
 04_messy_02_FIC-2026-1017.pdf,pdf,tesseract_ocr,tesseract_ocr,OK,410,04_messy_02_FIC-2026-1017.txt,
 04_messy_03_FIC-2026-1018.pdf,pdf,pdfplumber,pdfplumber,OK,661,04_messy_03_FIC-2026-1018.txt,
+bonus_watcher_test_invoice.jpg,jpg,tesseract_ocr,tesseract_ocr,OK,443,bonus_watcher_test_invoice.txt,
