@@ -1,9 +1,9 @@
 ﻿field,correct,reviewed,accuracy_percent
-invoice_number,19,19,100.0
-invoice_date,19,19,100.0
-vendor_name,19,19,100.0
-customer_name,19,19,100.0
-subtotal,19,19,100.0
-gst,19,19,100.0
-total_amount,19,19,100.0
-currency,19,19,100.0
+invoice_number,18,18,100.0
+invoice_date,18,18,100.0
+vendor_name,18,18,100.0
+customer_name,18,18,100.0
+subtotal,18,18,100.0
+gst,18,18,100.0
+total_amount,18,18,100.0
+currency,18,18,100.0

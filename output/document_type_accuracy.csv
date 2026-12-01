@@ -7,14 +7,6 @@ digital_pdf ,subtotal,7,7,100.0
 digital_pdf ,gst,7,7,100.0
 digital_pdf ,total_amount,7,7,100.0
 digital_pdf ,currency,7,7,100.0
-image,invoice_number,1,1,100.0
-image,invoice_date,1,1,100.0
-image,vendor_name,1,1,100.0
-image,customer_name,1,1,100.0
-image,subtotal,1,1,100.0
-image,gst,1,1,100.0
-image,total_amount,1,1,100.0
-image,currency,1,1,100.0
 image ,invoice_number,5,5,100.0
 image ,invoice_date,5,5,100.0
 image ,vendor_name,5,5,100.0
