@@ -6,6 +6,12 @@ This project reads invoice PDFs and images, extracts raw text, uses an LLM to id
 
 The input_documents folder contains 18 fictional invoices: digital PDFs, scanned PDFs, JPG/PNG images, and deliberately messy examples. The dataset contains no real personal or company data. The matching reference values are stored separately in sample_data/synthetic_invoice_ground_truth.
 
+## Live Demo
+
+🚀 **Try the AI Document Data Extractor online:** [AI Document Data Extractor](https://ai-document-data-extractor.streamlit.app/)
+
+The application is deployed on Streamlit Community Cloud. Upload supported documents and extract structured information automatically using AI.
+
 ## Setup
 
 1. Use the Anaconda Python environment used by Jupyter Notebook.
