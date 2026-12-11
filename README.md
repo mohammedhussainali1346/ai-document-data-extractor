@@ -66,6 +66,12 @@ Start the folder watcher with python scripts/watch_input_folder.py. It detects n
 
 Each record is checked for required fields, a valid invoice date, successful extraction, and whether subtotal plus GST equals total amount within 0.01. Any failed check produces Needs Review and a reason.
 
+When an arithmetic check fails, the review reason shows the extracted subtotal, GST, expected total, extracted total, and difference. It asks the reviewer to check the total first, then confirm subtotal, GST, and any scanned line items.
+
+## Review test invoices
+
+`sample_data/review_test_cases/` contains four fictional invoices for testing the `Needs Review` workflow. They are intentionally separate from `input_documents`, so they do not affect the official 18-invoice accuracy report. Upload them individually through Streamlit to test missing fields, an invalid date, and an arithmetic mismatch.
+
 ## Run order
 
 Run the notebooks in the listed order, or run .\scripts\run_pipeline.ps1 from PowerShell for the complete notebook workflow. The LLM notebook requires an active Groq API key.
