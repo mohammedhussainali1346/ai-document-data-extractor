@@ -11,3 +11,5 @@ openpyxl
 
 watchdog
 streamlit
+
+tesseract-ocr
