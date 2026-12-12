@@ -37,7 +37,7 @@ def _configured_path(env_name: str, windows_path: Path) -> Path | None:
 
 
 TESSERACT_PATH = _configured_path("TESSERACT_PATH", WINDOWS_TESSERACT_PATH)
-POPLER_PATH = _configured_path("POPPLER_PATH", WINDOWS_POPPLER_PATH)
+POPPLER_PATH = _configured_path("POPPLER_PATH", WINDOWS_POPPLER_PATH)
 
 
 class InvoiceData(BaseModel):
