@@ -8,7 +8,7 @@ The input_documents folder contains 18 fictional invoices: digital PDFs, scanned
 
 ## Live Demo
 
-🚀 **Try the AI Document Data Extractor online:** [AI Document Data Extractor](https://ai-document-data-extractor.streamlit.app/)
+🚀 **Try the AI Document Data Extractor online:** [AI Document Data Extractor](https://ai-document-data-extractor.streamlit.app)
 
 The application is deployed on Streamlit Community Cloud. Upload supported documents and extract structured information automatically using AI.
 
