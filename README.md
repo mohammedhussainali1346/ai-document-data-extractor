@@ -79,3 +79,15 @@ Run the notebooks in the listed order, or run .\scripts\run_pipeline.ps1 from Po
 ## Streamlit application
 
 Run streamlit run streamlit_app.py. Upload PDF, JPG, or PNG invoices, provide a Groq API key through the local .env file or the sidebar, then select Extract invoice data. The app performs text extraction, LLM field extraction, validation, and CSV or Excel export.
+
+# Streamlit Community Cloud deployment
+
+The deployed app needs two Linux system tools for OCR:
+
+- `tesseract-ocr` for image and scanned-invoice text recognition
+- `poppler-utils` for converting scanned PDF pages to images
+
+They are listed in `packages.txt` and Streamlit Community Cloud installs them during deployment. No Windows path is required in the cloud environment.
+
+For local Windows use, install Tesseract and Poppler, then either keep the default paths or set `TESSERACT_PATH` and `POPLER_PATH` in `.env`.
+

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 import re
 
 import pandas as pd
@@ -20,9 +21,23 @@ RAW_TEXT_DIR = OUTPUT_DIR / "extracted_text"
 APP_UPLOAD_DIR = OUTPUT_DIR / "streamlit_uploads"
 load_dotenv(PROJECT_ROOT / ".env")
 
-TESSERACT_PATH = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
-POPLER_PATH = Path(r"C:\Users\dell\Downloads\Release-26.09.0-0\poppler-26.09.0\Library\bin")
+WINDOWS_TESSERACT_PATH = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+WINDOWS_POPPLER_PATH = Path(r"C:\Users\dell\Downloads\Release-26.09.0-0\poppler-26.09.0\Library\bin")
 SUPPORTED_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png"}
+
+
+def _configured_path(env_name: str, windows_path: Path) -> Path | None:
+    """Use an optional environment path, then Windows defaults, else system PATH."""
+    configured = os.getenv(env_name, "").strip()
+    if configured:
+        candidate = Path(configured)
+        if candidate.exists():
+            return candidate
+    return windows_path if windows_path.exists() else None
+
+
+TESSERACT_PATH = _configured_path("TESSERACT_PATH", WINDOWS_TESSERACT_PATH)
+POPLER_PATH = _configured_path("POPPLER_PATH", WINDOWS_POPPLER_PATH)
 
 
 class InvoiceData(BaseModel):
@@ -75,7 +90,7 @@ def process_source(source: Path, api_key: str) -> tuple[dict, str]:
     if not api_key:
         raise ValueError("Enter a Groq API key or add GROQ_API_KEY to .env.")
     configure_ocr_tools(TESSERACT_PATH)
-    raw_text, page_methods = extract_document(source, POPLER_PATH)
+    raw_text, page_methods = extract_document(source, POPPLER_PATH)
     if not raw_text.strip():
         raise ValueError("No usable text could be extracted from this file.")
     RAW_TEXT_DIR.mkdir(parents=True, exist_ok=True)
